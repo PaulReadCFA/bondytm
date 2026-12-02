@@ -46,11 +46,8 @@ function createYTMBox(calculations) {
   
   const valueContainer = createElement('div', { className: 'result-value' });
   
-  // YTM value with aria-live
-  const ytmValue = createElement('div', {
-    'aria-live': 'polite',
-    'aria-atomic': 'true'
-  }, formatPercentage(calculations.bondEquivalentYield * 100));
+  // The headline yield is announced once by announceResult(), not by a live region here.
+  const ytmValue = createElement('div', {}, formatPercentage(calculations.bondEquivalentYield * 100));
   valueContainer.appendChild(ytmValue);
   
   box.appendChild(valueContainer);

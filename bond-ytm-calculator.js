@@ -35,6 +35,8 @@ import {
   updateToggleButtonStates,
   announceView,
   VIEW_ANNOUNCEMENTS,
+  announceResult,
+  clearResultAnnouncement,
 } from './view-toggle.js';
 
 // =============================================================================
@@ -206,6 +208,8 @@ function updateCalculations() {
     
     // Update state with calculations
     setState({ ytmCalculations: calculations });
+    // Headline only: the yield to maturity (bond-equivalent yield).
+    announceResult(`Yield to maturity, ${(calculations.bondEquivalentYield * 100).toFixed(2)} percent.`);
     
   } catch (error) {
     console.error('Calculation error:', error);
@@ -220,6 +224,7 @@ function updateCalculations() {
 }
 
 function clearCalculatedViews() {
+  clearResultAnnouncement();
   destroyChart();
 
   const results = $('#results-content');
@@ -496,8 +501,8 @@ function handleResponsiveView() {
   const viewportWidth = window.innerWidth;
   const body = document.body;
   
-  // At very narrow widths (<= 480px), force table view and disable chart button
-  if (viewportWidth <= 480) {
+  // At very narrow widths (< 768px), force table view and disable chart button
+  if (viewportWidth < 768) {
     body.classList.add('force-table');
     
     if (state.viewMode === 'chart') {
@@ -528,7 +533,7 @@ function handleResponsiveView() {
     chartBtn,
     tableBtn,
     showingChart: state.viewMode === 'chart',
-    forceTable: viewportWidth <= 480,
+    forceTable: viewportWidth < 768,
   });
 }
 
